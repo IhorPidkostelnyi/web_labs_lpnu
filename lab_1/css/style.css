@@ -1,0 +1,8 @@
+@import ".css/normalize.min.css";
+
+@import "./header.css";
+@import "./hero.css";
+@import "./apply.css";
+@import "./about.css";
+@import "./footer.css";
+@import "./clients.css";

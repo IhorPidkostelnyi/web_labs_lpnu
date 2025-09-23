@@ -1,0 +1,30 @@
+.footer {
+  background: #F16353;
+  color: #fff;
+  padding: 30px 0;
+  text-align: center;
+}
+
+.footer__container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 60px;
+}
+
+.footer .logo {
+  height: 24px;
+  margin: 0 auto;
+}
+
+.socials a img {
+  width: 20px;
+  margin-left: 15px;
+}
+
+.clients .Horray {
+  display: flex;
+  flex-direction: row;
+}
