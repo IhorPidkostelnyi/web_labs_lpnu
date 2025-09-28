@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap" 
+  rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Rubik:wght@400;500;700&display=swap" 
+  rel="stylesheet">
+  
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trafico</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <div class="logo">
+        <img src="images/logo.png" alt="Trafico Logo">
+      </div>
+      <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#">ABOUT</a></li>
+          <li><a href="#">HOW TO</a></li>
+          <li><a href="#">FAQS</a></li>
+          <li>
+            <a href="#">
+              <img src="images/contact.png" alt="Contact" class="contact-img">
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <img src="images/background.png" alt="Background" class="background">
+    <div class="hero-content">
+      <h1>Your awesome <br> traffic permit <br> consultant.</h1>
+      <a href="#" class="get-started">GET STARTED →</a>
+    </div>
+    <div class="truck">
+      <img src="images/truck.png" alt="Truck">
+    </div>
+  </section>
+
+  <section class="about section">
+    <div class="container">
+      <div class="about__left">
+        <h3 class="about__subtitle">ABOUT US</h3>
+        <p class="about__desc">The occupational traffic permit is one of the most important things in the company when carrying out freight transport. In fact, it is a prerequisite for doing business traffic at all.</p>
+        <div class="about__question">
+          How do you do when you need to obtain a commercial traffic permit for freight transport to your business?
+        </div>
+      </div>
+      <div class="about__right">
+        <img src="images/about.png" alt="About illustration">
+      </div>
+    </div>
+  </section>
+
+  <section class="apply section">
+    <div class="container">
+      <div class="apply__left">
+        <img src="images/apply.png" alt="How to apply illustration">
+      </div>
+      <div class="apply__right">
+        <h3 class="apply__subtitle">HOW TO APPLY</h3>
+        <p class="apply__desc">When applying for a traffic permit, there are certain requirements that you must meet that are included in the examination: requirements for professional knowledge, solid establishment, good reputation and financial resources. Important to remember is to confirm your application for a traffic permit by the company's company signer or CEO.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="clients section">
+    <div class="container"> 
+      <h3 class="section__subtitle">ABOUT US</h3>
+      <h2 class="section__title">Our Awesome Clients</h2>
+      <div class="clients__grid">
+        <div class="client">
+          <p>Yes, you will need to have the land owner sign the permit application as the Permittee, and you sign the permit as the Applicant or Agent for the Permittee.</p>
+          <div class="client__info">
+            <img src="images/client1.png" alt="Client 1">
+            <h4>Isak Pettersson</h4>
+          </div>
+        </div>
+        <div class="client">
+          <p>From most barricade or traffic control companies located in the phone book. They employ certified Traffic Control Supervisors (TCS) who can generate and certify the traffic control plan.</p>
+          <div class="client__info">
+            <img src="images/client2.png" alt="Client 2">
+            <h4>Simon Sandberg</h4>
+          </div>
+        </div>
+        <div class="client">
+          <p>An A-Line, or access restriction deed is a property right that has been obtained by CDOT for the sole purpose of prohibiting direct access.</p>
+          <div class="client__info">
+            <img src="images/client3.png" alt="Client 3">
+            <h4>Isak Pettersson</h4>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer__container">
+      <p>Copyright © 2019</p>
+      <img src="images/logo.png" alt="Traffico logo" class="logo">
+      <div class="socials">
+        <a href="#"><img src="images/facebook.png" alt="Facebook"></a>
+        <a href="#"><img src="images/twitter.png" alt="Twitter"></a>
+        <a href="#"><img src="images/instagram.png" alt="Instagram"></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+
+    const hamburger = document.querySelector('.hamburger');
+    const navMenu = document.querySelector('nav ul');
+    
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      navMenu.classList.toggle('active');
+    });
+    
+    document.querySelectorAll('nav ul li a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        navMenu.classList.remove('active');
+      });
+    });
+    
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.animationPlayState = 'running';
+        }
+      });
+    }, observerOptions);
+    
+    document.querySelectorAll('.fade-in-up, .slide-in-left, .slide-in-right').forEach(el => {
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>

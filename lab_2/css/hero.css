@@ -1,0 +1,176 @@
+.hero {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.background {
+  width: 105%;
+  height: 105%;
+  object-fit: cover;
+  position: absolute;
+  top: -30px;
+  left: 125px;
+  z-index: -1;
+  animation: zoomIn 15s ease-in-out infinite alternate;
+}
+
+@keyframes zoomIn {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
+
+.hero-content {  
+  position: absolute;
+  top: 15%;
+  left: 260px;
+  max-width: 500px;
+  animation: fadeInUp 1s ease-out 0.5s both;
+}
+
+.hero-content h1 {
+  font-size: 48px;
+  line-height: 1.2;
+  letter-spacing: 2px;
+  font-weight: 400;
+  color: white;
+  font-family: 'DM Serif Display', serif;
+  animation: slideInLeft 1s ease-out 0.7s both;
+}
+
+.get-started {
+  display: inline-block;
+  margin-top: 20px;
+  background-color: #e74c3c;
+  color: white;
+  text-decoration: none;
+  padding: 12px 25px;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  animation: fadeInUp 1s ease-out 1s both;
+}
+
+.get-started:hover {
+  background-color: #c0392b;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.truck {
+  position: absolute;
+  bottom: 10px;
+  left: -100px;
+  animation: slideInRight 1.5s ease-out 0.5s both;
+}
+
+.truck img {
+  width: 700px;
+  transition: transform 0.5s ease;
+}
+
+.truck img:hover {
+  transform: scale(1.05);
+}
+
+ul {
+  display: flex;
+  align-items: center;
+}
+
+@media screen and (max-width: 1024px) {
+  .hero-content {
+    left: 120px;
+    max-width: 400px;
+  }
+  
+  .hero-content h1 {
+    font-size: 36px;
+  }
+  
+  .truck img {
+    width: 500px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .background {
+    width: 120%;
+    left: 50px;
+  }
+  
+  .hero-content {
+    left: 50px;
+    top: 20%;
+    max-width: 300px;
+  }
+  
+  .hero-content h1 {
+    font-size: 28px;
+    letter-spacing: 1px;
+  }
+  
+  .truck {
+    left: -50px;
+  }
+  
+  .truck img {
+    width: 400px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .background {
+    width: 140%;
+    left: 20px;
+  }
+  
+  .hero-content {
+    left: 20px;
+    top: 25%;
+    max-width: 250px;
+  }
+  
+  .hero-content h1 {
+    font-size: 24px;
+  }
+  
+  .get-started {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+  
+  .truck {
+    left: -80px;
+  }
+  
+  .truck img {
+    width: 300px;
+  }
+}
+
+@media screen and (max-width: 320px) {
+  .hero-content {
+    left: 15px;
+    max-width: 200px;
+  }
+  
+  .hero-content h1 {
+    font-size: 20px;
+  }
+  
+  .truck img {
+    width: 250px;
+  }
+}
+
+@media screen and (min-width: 2560px) {
+  .hero .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+}

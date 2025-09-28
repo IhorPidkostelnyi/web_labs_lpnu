@@ -1,0 +1,72 @@
+.footer {
+  background: #F16353;
+  color: #fff;
+  padding: 30px 0;
+  text-align: center;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.footer__container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.footer .logo {
+  height: 30px;
+  margin: 0 auto;
+  transition: transform 0.3s ease;
+}
+
+.footer .logo:hover {
+  transform: scale(1.05);
+}
+
+.socials a img {
+  width: 20px;
+  margin-left: 15px;
+  transition: all 0.3s ease;
+}
+
+.socials a img:hover {
+  transform: scale(1.2) translateY(-2px);
+}
+
+.clients .Horray {
+  display: flex;
+  flex-direction: row;
+}
+
+@media screen and (max-width: 768px) {
+  .footer__container {
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .footer .logo {
+    order: -1;
+    margin-bottom: 10px;
+  }
+  
+  .socials {
+    order: 1;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .footer {
+    padding: 20px 0;
+  }
+  
+  .footer__container {
+    gap: 15px;
+  }
+  
+  .socials a img {
+    width: 18px;
+    margin-left: 10px;
+  }
+}

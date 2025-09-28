@@ -1,0 +1,118 @@
+.about {
+  background: transparent;
+  padding-bottom: 0;
+}
+
+.about .container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 20px;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.about__left {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  animation: slideInLeft 0.8s ease-out;
+}
+
+.about__subtitle {
+  color: #FF5A4D;
+  text-transform: uppercase;
+  font-family: 'Rubik', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 1px;
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+.about__desc {
+  font-family: 'Rubik', sans-serif;
+  font-size: 17px;
+  color: #333;
+  margin-bottom: 0;
+  line-height: 1.7;
+}
+
+.about__question {
+  background: #fff;
+  border-left: 8px solid #FF5A4D;
+  padding: 18px 22px;
+  font-family: 'Rubik', sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: #333;
+  margin-top: 18px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+  transition: transform 0.3s ease;
+}
+
+.about__question:hover {
+  transform: translateX(10px);
+}
+
+.about__right {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  animation: slideInRight 0.8s ease-out;
+}
+
+.about__right img {
+  width: 340px;
+  max-width: 100%;
+  border-radius: 0;
+  box-shadow: none;
+  transition: transform 0.3s ease;
+}
+
+.about__right img:hover {
+  transform: scale(1.05);
+}
+
+@media screen and (max-width: 768px) {
+  .about .container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 40px 20px;
+  }
+  
+  .about__right {
+    justify-content: center;
+    order: -1;
+  }
+  
+  .about__left {
+    text-align: center;
+  }
+  
+  .about__subtitle {
+    text-align: center;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .about .container {
+    padding: 30px 15px;
+    gap: 30px;
+  }
+  
+  .about__subtitle {
+    font-size: 18px;
+  }
+  
+  .about__desc {
+    font-size: 15px;
+  }
+  
+  .about__question {
+    font-size: 16px;
+    padding: 15px 18px;
+  }
+}
