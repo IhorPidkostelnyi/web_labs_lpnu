@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD Javascript App: View Page</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <header>
+            <div class="nav-links">
+                <a href="index.html">Tree Shop</a>
+                <a href="index.html" class="active">Christmas Trees</a>
+                <a href="add.html">Add Tree</a>
+            </div>
+            <form class="search-form" id="search-form">
+                <input type="text" id="search-input" class="search-input" placeholder="Введіть назву виробника...">
+                <button type="submit" class="btn btn-search">Search</button>
+                <button type="button" id="clear-btn" class="btn btn-clear">Clear</button>
+            </form>
+        </header>
+
+        <div class="content-wrapper">
+            <aside>
+                <h2>Manage Trees</h2>
+                <div class="control-group">
+                    <label>
+                        <span>Sort by the most expensive</span>
+                        <div class="switch">
+                            <input type="checkbox" id="sort-toggle">
+                            <span class="slider"></span>
+                        </div>
+                    </label>
+                </div>
+                <div class="control-group">
+                    <button id="count-total-btn" class="btn btn-count">Count total for visible</button>
+                    <div class="total-display" id="total-price-display">Total price: <span>-</span></div>
+                </div>
+            </aside>
+
+            <main>
+                <div id="card-grid" class="card-grid">
+                    </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
