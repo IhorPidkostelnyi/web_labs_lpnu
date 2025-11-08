@@ -198,3 +198,85 @@ main {
     font-size: 0.9rem;
     color: #555; 
 }
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 20px 30px;
+    border-bottom: 1px solid #e0e0e0;
+    background-color: #f8f9fa;
+    align-items: center;
+}
+
+.select-filter {
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    background-color: #fff;
+    min-width: 150px;
+}
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.3s, opacity 0.3s;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.btn-primary {
+    background-color: #555;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #333;
+}
+
+.card-content {
+    padding: 15px;
+    flex-grow: 1; 
+    display: flex;
+    flex-direction: column;
+}
+
+.card-content h3 { margin: 0 0 10px 0; font-size: 1.1rem; }
+.card-content p { margin: 5px 0; font-size: 0.9rem; color: #555; line-height: 1.4; }
+
+.card-price {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #333;
+    margin-top: auto; 
+    padding-top: 10px;
+}
+.card-price span {
+    color: #007bff; 
+}
+
+.card-actions {
+    padding: 15px;
+    border-top: 1px solid #e0e0e0;
+    background-color: #f8f9fa;
+}
+
+.card-actions .btn {
+    width: 100%; 
+}
+
+.catalog-grid-container {
+    padding: 30px;
+}
+
+.nav-links a.active {
+    background-color: #e7f3ff;
+    color: #007bff;
+    font-weight: 700;
+}

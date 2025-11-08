@@ -1,6 +1,8 @@
-import React, { useState, useEffect } from 'react';
-import { defaultTrees } from '../data';
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { defaultTrees } from '../data/defaultTrees';
 import ProductCard from './ProductCard';
+import PrimaryButton from './PrimaryButton';
 
 const FeaturedProducts = () => {
   const featured = defaultTrees.slice(0, 3);
@@ -14,9 +16,9 @@ const FeaturedProducts = () => {
       </div>
       
       <div className="view-more-container">
-        <button className="btn" style={{backgroundColor: '#555', color: 'white'}}>
-          View more
-        </button>
+        <Link to="/catalog">
+          <PrimaryButton>View more</PrimaryButton>
+        </Link>
       </div>
     </section>
   );
