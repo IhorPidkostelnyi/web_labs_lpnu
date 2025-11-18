@@ -1,0 +1,40 @@
+1 група 
+
+
+form - щоб користувач щось надсилав action - куди надсилати, method - як надсилати get/post
+input - текст паролі емейл номер
+selector - вибрати з списку 
+button - кнопка
+
+css
+
+box model: content, padding, border, margin
+relative units em, rem, %, vh(висота вікна), vw(ширина вікна),
+em - залежить від батька 
+
+rem - залежить від кореневого елемента html 
+
+
+border-radius для скруглення кутів
+
+flex контейнер для елементів 
+flex-direction row/column для напрямку елементів, row по горизонталі, column по вертикалі
+justify content для вирівнювання елементів по головній осі, center, space-beetwen, space-around
+align items для вирівнювання елементів по поперечній осі, center, flex-start(зверху), flex-end(знизу)
+flex wrap для переносу елементів на новий рядок, wrap переносить новий рядок, nowrap не переносить
+
+
+
+background-image використовується для декоративних фонів
+
+<img src="..." alt="..."> для змістовних зображень
+
+Margin моде бути відємним, padding не може 
+
+pseudo class використовужться для легких анімацій 
+
+pseudo elements використовуються для того що добавити щось до елементу без hmtl
+
+selectors для того щоб застосовувати правила css до певих елементів 
+
+selector specify спочатку id, class, tag 

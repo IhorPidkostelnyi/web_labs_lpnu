@@ -1,7 +1,8 @@
 import React from 'react';
+import { Link } from 'react-router-dom'; 
 import PrimaryButton from './PrimaryButton';
-
-const ProductCard = ({ product }) => {
+  
+const ProductCard = ({ product, showViewButton = true }) => {
   return (
     <div className="card">
       <img 
@@ -16,9 +17,13 @@ const ProductCard = ({ product }) => {
         <p className="card-price">Price: <span>${product.price}</span></p>
       </div>
 
-      <div className="card-actions">
-        <PrimaryButton>View more</PrimaryButton>
-      </div>
+      {showViewButton && (
+        <div className="card-actions">
+          <Link to={`/catalog/${product.id}`} style={{ textDecoration: 'none' }}>
+             <PrimaryButton>View more</PrimaryButton>
+          </Link>
+        </div>
+      )}
     </div>
   );
 };
