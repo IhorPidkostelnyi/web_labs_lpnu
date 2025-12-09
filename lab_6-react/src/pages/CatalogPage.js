@@ -1,24 +1,35 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useEffect } from 'react';
 import ProductCard from '../components/ProductCard';
-import { defaultTrees } from '../data/defaultTrees';
+import Loader from '../components/Loader';
+import { fetchTrees } from '../api'; 
 
 const CatalogPage = () => {
+  const [trees, setTrees] = useState([]);      
+  const [loading, setLoading] = useState(true); 
+  
   const [searchTerm, setSearchTerm] = useState('');
   const [filterType, setFilterType] = useState('all');
 
-  const filteredTrees = useMemo(() => {
-    return defaultTrees.filter(tree => {
-      const matchesSearch = tree.manufacturer.toLowerCase().includes(searchTerm.toLowerCase());
-      
-      let matchesFilter = true;
-      if (filterType === 'cheap') {
-        matchesFilter = tree.price < 2500;
-      } else if (filterType === 'expensive') {
-        matchesFilter = tree.price >= 2500;
-      }
+  const loadData = async () => {
+    setLoading(true);
+    try {
 
-      return matchesSearch && matchesFilter;
-    });
+      
+      const data = await fetchTrees(searchTerm, filterType);
+      setTrees(data);
+    } catch (error) {
+      alert("Не вдалося завантажити дані");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    const timeoutId = setTimeout(() => {
+        loadData();
+    }, 500); 
+
+    return () => clearTimeout(timeoutId);
   }, [searchTerm, filterType]);
 
   return (
@@ -27,7 +38,7 @@ const CatalogPage = () => {
       <div className="filters" style={{ padding: '20px', display: 'flex', gap: '20px', justifyContent: 'center', flexWrap: 'wrap' }}>
         <input 
           type="text" 
-          placeholder="Search trees..." 
+          placeholder="Пошук ялинок..." 
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
           style={{ padding: '10px', width: '300px', borderRadius: '5px', border: '1px solid #ccc' }}
@@ -38,22 +49,26 @@ const CatalogPage = () => {
           onChange={(e) => setFilterType(e.target.value)}
           style={{ padding: '10px', borderRadius: '5px', border: '1px solid #ccc' }}
         >
-          <option value="all">All Prices</option>
-          <option value="cheap">Budget (Below $2500)</option>
-          <option value="expensive">Premium (Above $2500)</option>
+          <option value="all">Всі ціни</option>
+          <option value="cheap">Бюджетні (до 2500)</option>
+          <option value="expensive">Преміум (від 2500)</option>
         </select>
       </div>
       
       <main className="catalog-grid-container">
-        <div className="card-grid">
-          {filteredTrees.length > 0 ? (
-            filteredTrees.map(tree => (
-              <ProductCard key={tree.id} product={tree} />
-            ))
-          ) : (
-            <p style={{ textAlign: 'center', width: '100%' }}>No items found matching your search.</p>
-          )}
-        </div>
+        {loading ? (
+          <Loader /> 
+        ) : (
+          <div className="card-grid">
+            {trees.length > 0 ? (
+              trees.map(tree => (
+                <ProductCard key={tree.id} product={tree} />
+              ))
+            ) : (
+              <p style={{ textAlign: 'center', width: '100%' }}>Товарів не знайдено.</p>
+            )}
+          </div>
+        )}
       </main>
     </div>
   );
