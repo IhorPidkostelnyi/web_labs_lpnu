@@ -26,3 +26,4 @@ export const fetchTreeById = async (id) => {
     throw error;
   }
 };
+  

@@ -1,11 +1,15 @@
+// src/pages/ItemPage.js
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import { useDispatch } from 'react-redux'; 
+import { addToCart } from '../redux/actions'; 
 import Loader from '../components/Loader';
 import { fetchTreeById } from '../api'; 
 
 const ItemPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
+  const dispatch = useDispatch();
   
   const [item, setItem] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -27,6 +31,13 @@ const ItemPage = () => {
     };
     loadItem();
   }, [id]);
+
+  const handleAddToCart = () => {
+    if (item) {
+        dispatch(addToCart(item, parseInt(count)));
+        alert(`Додано в кошик: ${item.manufacturer} (${count} шт.)`);
+    }
+  };
 
   if (loading) return <Loader />;
   
@@ -92,7 +103,7 @@ const ItemPage = () => {
             </button>
             <button 
                 style={{ padding: '15px 30px', background: '#333', color: 'white', border: 'none', borderRadius: '30px', cursor: 'pointer' }}
-                onClick={() => alert(`Додано: ${item.manufacturer}`)}
+                onClick={handleAddToCart}
             >
                 В кошик
             </button>
