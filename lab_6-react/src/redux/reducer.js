@@ -1,4 +1,3 @@
-// src/redux/reducer.js
 import { ADD_TO_CART, REMOVE_FROM_CART, INCREMENT_QUANTITY, DECREMENT_QUANTITY } from './actions';
 
 const initialState = {
